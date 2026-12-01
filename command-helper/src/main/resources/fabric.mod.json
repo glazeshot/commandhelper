@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "commandhelper",
+  "version": "${version}",
+  "name": "Command Helper",
+  "description": "Client-side helper: a button in chat and command blocks that inserts ready-made vanilla command templates. Adds no commands or content; maps made with it work without it.",
+  "authors": ["Kip"],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": ["commandhelper.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  }
+}

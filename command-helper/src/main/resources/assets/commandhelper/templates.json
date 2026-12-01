@@ -1,0 +1,258 @@
+[
+ {
+  "name": "Dialogue & Titles",
+  "entries": [
+   {
+    "label": "NPC dialogue (chat)",
+    "command": "tellraw @a [{\"text\":\"[Villager] \",\"color\":\"gold\"},{\"text\":\"<<Your text here>>\",\"color\":\"white\"}]",
+    "note": "Change [Villager] to the speaker's name."
+   },
+   {
+    "label": "Dialogue to nearest player",
+    "command": "tellraw @p {\"text\":\"<<Your text here>>\",\"color\":\"yellow\"}"
+   },
+   {
+    "label": "Dialogue to players within 10 blocks",
+    "command": "tellraw @a[distance=..10] {\"text\":\"<<Your text here>>\"}",
+    "note": "Distance is measured from the command block."
+   },
+   {
+    "label": "Big title",
+    "command": "title @a title {\"text\":\"<<Your title>>\",\"color\":\"gold\"}"
+   },
+   {
+    "label": "Subtitle",
+    "command": "title @a subtitle {\"text\":\"<<Your subtitle>>\"}",
+    "note": "Only shows together with a title."
+   },
+   {
+    "label": "Action bar text",
+    "command": "title @a actionbar {\"text\":\"<<Your text here>>\"}"
+   },
+   {
+    "label": "Title timing (fade in, stay, fade out)",
+    "command": "title @a times <<10 70 20>>",
+    "note": "In ticks (20 = 1 second). Run this BEFORE the title."
+   },
+   {
+    "label": "Clear title",
+    "command": "title @a clear"
+   }
+  ]
+ },
+ {
+  "name": "Detect Player",
+  "entries": [
+   {
+    "label": "Player stands in an area",
+    "command": "execute as @a[x=0,y=64,z=0,dx=2,dy=2,dz=2] at @s run <<say Replace me with your command>>",
+    "note": "x,y,z = one corner, dx,dy,dz = how far the box extends. Use a repeating command block."
+   },
+   {
+    "label": "Player near a point",
+    "command": "execute positioned 0 64 0 as @a[distance=..3] at @s run <<say Replace me with your command>>",
+    "note": "Radius is the number after .."
+   },
+   {
+    "label": "Player holds an item",
+    "command": "execute as @a if items entity @s weapon.mainhand minecraft:<<diamond>> run say Replace me with your command"
+   },
+   {
+    "label": "Player has item in inventory",
+    "command": "execute as @a if items entity @s container.* minecraft:<<diamond>> run say Replace me with your command"
+   },
+   {
+    "label": "Item placed in chest above",
+    "command": "execute if items block ~ ~1 ~ container.* minecraft:<<diamond>> run say Replace me with your command",
+    "note": "Checks the container one block above this command block."
+   },
+   {
+    "label": "Item inside an item frame",
+    "command": "execute if entity @e[type=minecraft:item_frame,x=0,y=64,z=0,distance=..2,nbt={Item:{id:\"minecraft:<<diamond>>\"}}] run say Replace me with your command",
+    "note": "Set the frame's position first."
+   },
+   {
+    "label": "Specific block at a position",
+    "command": "execute if block 0 64 0 minecraft:<<diamond_block>> run say Replace me with your command"
+   },
+   {
+    "label": "Player has a tag",
+    "command": "execute as @a[tag=<<mytag>>] at @s run say Replace me with your command"
+   }
+  ]
+ },
+ {
+  "name": "Items & Inventory",
+  "entries": [
+   {
+    "label": "Give item",
+    "command": "give @p minecraft:<<diamond>> 1"
+   },
+   {
+    "label": "Give item with custom name",
+    "command": "give @p minecraft:paper[custom_name=\"<<Name here>>\"] 1"
+   },
+   {
+    "label": "Take item",
+    "command": "clear @p minecraft:<<diamond>> 1"
+   },
+   {
+    "label": "Clear whole inventory",
+    "command": "clear @p"
+   },
+   {
+    "label": "Put item in player's hand",
+    "command": "item replace entity @p weapon.mainhand with minecraft:<<stick>>"
+   },
+   {
+    "label": "Put item in chest above",
+    "command": "item replace block ~ ~1 ~ container.0 with minecraft:<<diamond>> 1"
+   },
+   {
+    "label": "Remove dropped items nearby",
+    "command": "kill @e[type=minecraft:item,distance=..10]"
+   }
+  ]
+ },
+ {
+  "name": "Cutscene Tools",
+  "entries": [
+   {
+    "label": "Freeze player (can't walk)",
+    "command": "effect give @p minecraft:slowness <<10>> 255 true",
+    "note": "Duration in seconds is the first number."
+   },
+   {
+    "label": "Freeze player (can't jump)",
+    "command": "effect give @p minecraft:jump_boost <<10>> 250 true"
+   },
+   {
+    "label": "Make player invulnerable",
+    "command": "effect give @p minecraft:resistance <<10>> 255 true"
+   },
+   {
+    "label": "Fade to black",
+    "command": "effect give @a minecraft:blindness <<3>> 0 true"
+   },
+   {
+    "label": "Move player to camera spot, facing a target",
+    "command": "tp @p <<0 70 0>> facing 10 65 10",
+    "note": "First coords = where player goes, after facing = what they look at."
+   },
+   {
+    "label": "Spectator mode",
+    "command": "gamemode spectator @p"
+   },
+   {
+    "label": "Back to adventure mode",
+    "command": "gamemode adventure @p"
+   },
+   {
+    "label": "Run next scene (function)",
+    "command": "function <<mymap:scene1>>",
+    "note": "Functions live in a datapack in your world."
+   },
+   {
+    "label": "Run a function after a delay",
+    "command": "schedule function <<mymap:scene2>> 5s"
+   }
+  ]
+ },
+ {
+  "name": "Scoreboard & Tags",
+  "entries": [
+   {
+    "label": "Create objective",
+    "command": "scoreboard objectives add <<myobjective>> dummy",
+    "note": "Do this once."
+   },
+   {
+    "label": "Set score",
+    "command": "scoreboard players set @p <<myobjective>> 1"
+   },
+   {
+    "label": "Add to score",
+    "command": "scoreboard players add @p <<myobjective>> 1"
+   },
+   {
+    "label": "If score equals",
+    "command": "execute if score @p <<myobjective>> matches 1 run say Replace me with your command"
+   },
+   {
+    "label": "Give player a tag",
+    "command": "tag @p add <<mytag>>"
+   },
+   {
+    "label": "Remove tag",
+    "command": "tag @p remove <<mytag>>"
+   },
+   {
+    "label": "Create trigger objective",
+    "command": "scoreboard objectives add <<choice>> trigger",
+    "note": "Players run /trigger NAME themselves (e.g. from a clickable chat option)."
+   },
+   {
+    "label": "Enable trigger for players",
+    "command": "scoreboard players enable @a <<choice>>"
+   }
+  ]
+ },
+ {
+  "name": "Sound & Effects",
+  "entries": [
+   {
+    "label": "Play sound",
+    "command": "playsound minecraft:<<entity.experience_orb.pickup>> master @a ~ ~ ~ 1 1"
+   },
+   {
+    "label": "Stop all sounds",
+    "command": "stopsound @a"
+   },
+   {
+    "label": "Particles",
+    "command": "particle minecraft:<<happy_villager>> ~ ~1 ~ 0.5 0.5 0.5 0 20"
+   },
+   {
+    "label": "Give effect",
+    "command": "effect give @p minecraft:<<speed>> 10 1"
+   },
+   {
+    "label": "Clear effects",
+    "command": "effect clear @p"
+   }
+  ]
+ },
+ {
+  "name": "Blocks & World",
+  "entries": [
+   {
+    "label": "Teleport player",
+    "command": "tp @p <<0 64 0>>"
+   },
+   {
+    "label": "Set respawn point",
+    "command": "spawnpoint @p ~ ~ ~"
+   },
+   {
+    "label": "Place block (e.g. redstone block to trigger)",
+    "command": "setblock <<~ ~1 ~>> minecraft:redstone_block"
+   },
+   {
+    "label": "Fill area",
+    "command": "fill ~ ~ ~ ~5 ~5 ~5 minecraft:<<air>>"
+   },
+   {
+    "label": "Summon still, silent NPC",
+    "command": "summon minecraft:<<villager>> ~ ~ ~ {NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,CustomName:\"Guide\"}"
+   },
+   {
+    "label": "Set time",
+    "command": "time set <<day>>"
+   },
+   {
+    "label": "Set weather",
+    "command": "weather <<clear>>"
+   }
+  ]
+ }
+]
